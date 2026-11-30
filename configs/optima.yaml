@@ -1,0 +1,5 @@
+# Política óptima con iteración de valores y su evaluación.
+tolerancia: 1.0e-12
+semillas: [0, 1, 2, 3, 4]
+episodios_evaluacion: 100000   # manos por semilla
+semilla_evaluacion: 2000000    # mismas manos que la evaluación final de los agentes
