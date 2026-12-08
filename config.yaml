@@ -1,0 +1,32 @@
+# Configuración de todos los experimentos (Blackjack-v1 de Gymnasium, sab=True).
+
+# --- Común a todos los entrenamientos ---
+manos_entrenamiento: 500000
+gamma: 1.0              # factor de descuento: las manos son cortas y siempre terminan
+epsilon_inicial: 1.0    # ε baja en línea recta de 1 a 0,05 durante una fracción
+epsilon_final: 0.05     # del entrenamiento (fraccion_exploracion) y luego se queda fijo
+
+# --- Hiperparámetros de cada método (provisionales hasta hacer el barrido) ---
+monte_carlo:
+  alfa: 0.01
+  fraccion_exploracion: 0.5
+q_learning:
+  alfa: 0.01
+  fraccion_exploracion: 0.5
+
+# --- Experimento final (entrenar.py) ---
+semillas: [0, 1, 2, 3, 4]
+evaluar_cada: 10000                 # cada cuántas manos se evalúa (curva de aprendizaje)
+manos_evaluacion_curva: 10000
+manos_evaluacion_final: 100000
+semilla_evaluacion_curva: 1000000   # se le suma la semilla del entrenamiento
+semilla_evaluacion_final: 2000000   # mismas manos para todas las políticas
+umbral_plantarse: 17                # política de referencia "plantarse con 17"
+
+# --- Barrido de hiperparámetros (barrido.py) ---
+barrido:
+  alfas: [0.001, 0.003, 0.01, 0.03, 0.1]
+  fracciones_exploracion: [0.1, 0.25, 0.5, 0.75, 1.0]
+  semillas: [100, 101, 102, 103, 104]   # distintas de las del experimento final
+  manos_evaluacion: 50000
+  semilla_evaluacion: 3000000
