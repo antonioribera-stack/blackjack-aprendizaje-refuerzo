@@ -14,8 +14,9 @@ import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch, Rectangle
 
-METODOS = {"monte_carlo": "Monte Carlo", "q_learning": "Q-learning"}
-COLORES = {"monte_carlo": "#2a78d6", "q_learning": "#eb6834"}
+METODOS = {"monte_carlo": "Monte Carlo", "q_learning": "Q-learning",
+           "expected_sarsa": "Expected SARSA"}
+COLORES = {"monte_carlo": "#2a78d6", "q_learning": "#eb6834", "expected_sarsa": "#00b894"}
 UMBRAL = -0.06      # retorno con el que se mide la eficiencia de muestras
 GRIS = "#8c8b86"
 
@@ -63,7 +64,8 @@ def figura_barrido(barrido):
     """Mapa de calor del retorno final para cada combinación de hiperparámetros."""
     alfas = sorted({r["alfa"] for r in barrido["resumen"]})
     fracciones = sorted({r["fraccion_exploracion"] for r in barrido["resumen"]})
-    fig, ejes = plt.subplots(1, 2, figsize=(12, 4.6), constrained_layout=True)
+    fig, ejes = plt.subplots(1, len(METODOS), figsize=(5.5 * len(METODOS) + 1, 4.6),
+                             constrained_layout=True)
     for ax, (metodo, nombre) in zip(ejes, METODOS.items()):
         filas = [r for r in barrido["resumen"] if r["metodo"] == metodo]
         tabla = np.zeros((len(alfas), len(fracciones)))
@@ -95,7 +97,7 @@ def figura_politicas(q_optima):
     sumas = list(range(21, 11, -1))
     colores = ListedColormap(["#f2f1ee", "#2a78d6"])     # plantarse, pedir
 
-    fig, ejes = plt.subplots(2, 3, figsize=(11, 7.2))
+    fig, ejes = plt.subplots(2, len(tablas), figsize=(3.7 * len(tablas), 7.2))
     for fila, (as_, texto) in enumerate(((0, "sin as utilizable"), (1, "con as utilizable"))):
         for col, (nombre, q) in enumerate(tablas.items()):
             ax = ejes[fila, col]

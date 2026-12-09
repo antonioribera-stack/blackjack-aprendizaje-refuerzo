@@ -1,6 +1,7 @@
 Política,Retorno por mano,Victorias %,Empates %,Derrotas %,Igual a la óptima %,Pérdida por estado,Manos hasta -0.06,Tiempo (s)
 Aleatoria,-0.3936 ± 0.0027,28.3,4.1,67.6,-,-,-,-
 Plantarse con 17,-0.0764 ± 0.0013,41.1,10.1,48.8,-,-,-,-
-Monte Carlo,-0.0526 ± 0.0019,43.1,8.6,48.3,91.3,0.0138,294000 (5/5 semillas),41
-Q-learning,-0.0462 ± 0.0033,43.1,9.1,47.7,93.5,0.0051,196000 (5/5 semillas),42
+Monte Carlo,-0.0526 ± 0.0019,43.1,8.6,48.3,91.3,0.0138,294000 (5/5 semillas),54
+Q-learning,-0.0462 ± 0.0033,43.1,9.1,47.7,93.5,0.0051,196000 (5/5 semillas),55
+Expected SARSA,-0.0520 ± 0.0025,43.0,8.8,48.2,93.1,0.0049,246000 (5/5 semillas),55
 Óptima,-0.0411 ± 0.0041,43.4,9.1,47.5,100.0,0,-,-
