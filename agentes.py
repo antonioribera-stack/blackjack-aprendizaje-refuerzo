@@ -94,8 +94,7 @@ class AgenteMonteCarlo(AgenteTabular):
 
 
 class AgenteExpectedSarsa(AgenteTabular):
-    """Expected SARSA (método no visto en clase; van Seijen et al., 2009, y
-    Sutton y Barto, sección 6.6). Aprende después de cada paso, como Q-learning,
+    """Expected SARSA. Aprende después de cada paso, como Q-learning,
     pero en vez del máximo usa la MEDIA de Q(s', ·), pesando cada acción con la
     probabilidad que le da la política ε-greedy que está siguiendo:
 
