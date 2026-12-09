@@ -13,8 +13,8 @@ monte_carlo:
 q_learning:
   alfa: 0.01
   fraccion_exploracion: 1.0
-expected_sarsa:         # provisional hasta hacer su barrido
-  alfa: 0.01
+expected_sarsa:
+  alfa: 0.03
   fraccion_exploracion: 1.0
 
 # --- Experimento final (entrenar.py) ---
