@@ -14,10 +14,11 @@ import gymnasium as gym
 import numpy as np
 import yaml
 
-from agentes import (AgenteMonteCarlo, AgenteQLearning, politica_aleatoria,
-                     politica_plantarse_con)
+from agentes import (AgenteExpectedSarsa, AgenteMonteCarlo, AgenteQLearning,
+                     politica_aleatoria, politica_plantarse_con)
 
-AGENTES = {"monte_carlo": AgenteMonteCarlo, "q_learning": AgenteQLearning}
+AGENTES = {"monte_carlo": AgenteMonteCarlo, "q_learning": AgenteQLearning,
+           "expected_sarsa": AgenteExpectedSarsa}
 
 
 def leer_config():

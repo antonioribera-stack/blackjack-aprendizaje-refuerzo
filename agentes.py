@@ -1,5 +1,5 @@
-"""Los agentes que aprenden a jugar (Q-learning y Monte Carlo) y las dos
-políticas de referencia con las que se comparan.
+"""Los agentes que aprenden a jugar (Monte Carlo, Q-learning y Expected SARSA)
+y las dos políticas de referencia con las que se comparan.
 
 El estado que da el entorno es una tupla de tres números:
     (suma del jugador, carta visible de la banca, as utilizable)
@@ -91,6 +91,45 @@ class AgenteMonteCarlo(AgenteTabular):
             self.q_table[estado][accion] = valor_actual + self.alfa * (G - valor_actual)
 
         return sum(recompensa for _, _, recompensa in pasos)
+
+
+class AgenteExpectedSarsa(AgenteTabular):
+    """Expected SARSA (método no visto en clase; van Seijen et al., 2009, y
+    Sutton y Barto, sección 6.6). Aprende después de cada paso, como Q-learning,
+    pero en vez del máximo usa la MEDIA de Q(s', ·), pesando cada acción con la
+    probabilidad que le da la política ε-greedy que está siguiendo:
+
+        Q(s, a) <- Q(s, a) + α · [ r + γ · Σ π(a'|s') · Q(s', a') - Q(s, a) ]
+    """
+
+    def valor_esperado(self, estado):
+        """Σ π(a|s) · Q(s, a) con la política ε-greedy: cada acción tiene
+        probabilidad ε/2 de salir al explorar, y la mejor recibe además 1 - ε."""
+        q = self.q_table[estado]
+        probabilidades = np.full(len(q), self.epsilon / len(q))
+        probabilidades[np.argmax(q)] += 1 - self.epsilon
+        return float(np.dot(probabilidades, q))
+
+    def jugar_mano(self, entorno):
+        """Juega una mano aprendiendo de cada paso. Devuelve la recompensa."""
+        estado, _ = entorno.reset()
+        recompensa_total = 0.0
+        terminado = truncado = False
+
+        while not (terminado or truncado):
+            accion = self.elegir_accion(estado)
+            nuevo_estado, recompensa, terminado, truncado, _ = entorno.step(accion)
+
+            # Igual que Q-learning, salvo el valor del futuro: la media en vez del máximo.
+            valor_actual = self.q_table[estado][accion]
+            valor_futuro = 0.0 if terminado else self.valor_esperado(nuevo_estado)
+            objetivo = recompensa + self.gamma * valor_futuro
+            self.q_table[estado][accion] = valor_actual + self.alfa * (objetivo - valor_actual)
+
+            estado = nuevo_estado
+            recompensa_total += recompensa
+
+        return recompensa_total
 
 
 # ------------------------------------------------- políticas de referencia
