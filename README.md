@@ -40,7 +40,7 @@ pip install -r requirements.txt
 
 python entrenar.py --prueba q_learning   # una semilla, mostrando cómo aprende (~1 min)
 python optima.py                         # política óptima
-python barrido.py                        # barrido de hiperparámetros (~20 min con 18 núcleos)
+python barrido.py                        # barrido de hiperparámetros (20-40 min con 18 núcleos)
 python entrenar.py                       # experimento final: 5 semillas por método (~2 min)
 python graficas.py                       # figuras y tabla final
 python demo.py --manos 5 --pausa 1       # el agente jugando
