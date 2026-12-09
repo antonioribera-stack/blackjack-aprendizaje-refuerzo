@@ -6,13 +6,13 @@ gamma: 1.0              # factor de descuento: las manos son cortas y siempre te
 epsilon_inicial: 1.0    # ε baja en línea recta de 1 a 0,05 durante una fracción
 epsilon_final: 0.05     # del entrenamiento (fraccion_exploracion) y luego se queda fijo
 
-# --- Hiperparámetros de cada método (provisionales hasta hacer el barrido) ---
+# --- Hiperparámetros de cada método (los elegidos en el barrido) ---
 monte_carlo:
   alfa: 0.01
-  fraccion_exploracion: 0.5
+  fraccion_exploracion: 1.0
 q_learning:
   alfa: 0.01
-  fraccion_exploracion: 0.5
+  fraccion_exploracion: 1.0
 
 # --- Experimento final (entrenar.py) ---
 semillas: [0, 1, 2, 3, 4]
