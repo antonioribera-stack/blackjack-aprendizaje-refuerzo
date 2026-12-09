@@ -12,7 +12,7 @@ PEDIR = 1
 
 
 class AgenteTabular:
-    """Lo que tienen en común los dos agentes: la tabla Q y la política ε-greedy."""
+    """Lo que tienen en común los tres agentes: la tabla Q y la política ε-greedy."""
 
     def __init__(self, alfa, gamma, rng):
         self.alfa = alfa        # tasa de aprendizaje
