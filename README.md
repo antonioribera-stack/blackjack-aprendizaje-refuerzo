@@ -30,6 +30,7 @@ iteración de valores.
 | `barrido.py` | Barrido de hiperparámetros: 5 valores de α × 5 de exploración |
 | `graficas.py` | Figuras y tabla final |
 | `demo.py` | El agente entrenado jugando unas manos en la consola |
+| `interfaz.py` | Ventana para ver jugar a cada agente: cartas, notas Q y decisión en cada paso |
 
 Los resultados se guardan en `resultados/` (JSON y CSV), las tablas Q entrenadas en
 `modelos/` y las figuras en `figuras/`.
@@ -46,6 +47,7 @@ python barrido.py                        # barrido de hiperparámetros (30-60 mi
 python entrenar.py                       # experimento final: 5 semillas por método (~3 min)
 python graficas.py                       # figuras y tabla final
 python demo.py --manos 5 --pausa 1       # el agente jugando
+python interfaz.py                       # ventana para ver jugar a cada agente
 ```
 
 Las semillas están fijadas en `config.yaml`, así que cada comando da siempre el mismo resultado.
